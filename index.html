@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résumé Bac Maths — Fiche de Révision</title>
+<script>
+MathJax = {
+  tex: { inlineMath:[['$','$'],['\\(','\\)']], displayMath:[['$$','$$']] },
+  options: { skipHtmlTags:['script','noscript','style','textarea','pre'] },
+  startup: { ready() { MathJax.startup.defaultReady(); } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════════════ */
+:root {
+  --bg:      #0d0f14;
+  --surface: #161922;
+  --card:    #1e2330;
+  --border:  #2e3448;
+
+  --c-log:   #f59e0b;   /* amber  – logarithme   */
+  --c-prim:  #22d3ee;   /* cyan   – primitives   */
+  --c-ed:    #a78bfa;   /* violet – éq. diff.    */
+  --c-deriv: #4ade80;   /* green  – dérivées     */
+  --c-lim:   #fb7185;   /* rose   – limites      */
+  --c-ipp:   #38bdf8;   /* sky    – IPP          */
+  --c-suite: #fbbf24;   /* yellow – suites       */
+  --c-proba: #f472b6;   /* pink   – probabilités */
+
+  --white: #f1f5f9;
+  --muted: #64748b;
+  --fs-huge:  clamp(2.4rem, 5vw, 4.2rem);
+  --fs-big:   clamp(1.6rem, 3vw, 2.6rem);
+  --fs-med:   clamp(1.1rem, 2vw, 1.5rem);
+  --fs-body:  clamp(1rem,  1.5vw, 1.25rem);
+  --fs-math:  clamp(1.05rem,1.6vw,1.35rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════
+   HERO HEADER
+══════════════════════════════════════════ */
+.hero {
+  background: linear-gradient(135deg, #0d0f14 0%, #1a1030 50%, #0d1520 100%);
+  padding: 3.5rem 2rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 50%, rgba(245,158,11,.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(167,139,250,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .85rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--c-log);
+  margin-bottom: .8rem;
+  opacity: .9;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: .04em;
+  line-height: .95;
+  background: linear-gradient(135deg, var(--c-log) 0%, var(--c-prim) 40%, var(--c-ed) 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: .6rem;
+}
+.hero-sub {
+  font-size: var(--fs-med);
+  color: #94a3b8;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.hero-tags {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem;
+}
+.tag {
+  display: inline-block;
+  padding: .3rem .85rem;
+  border-radius: 99px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  border: 1.5px solid;
+}
+
+/* ══════════════════════════════════════════
+   NAV (sticky topic navigation)
+══════════════════════════════════════════ */
+.sticky-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,15,20,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: .6rem 1rem;
+  display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center;
+}
+.nav-btn {
+  padding: .35rem .9rem;
+  border-radius: 6px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  background: var(--card);
+  color: var(--white);
+  transition: all .2s;
+  text-decoration: none;
+}
+.nav-btn:hover { transform: translateY(-1px); }
+
+/* ══════════════════════════════════════════
+   WRAPPER
+══════════════════════════════════════════ */
+.wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 5rem;
+  display: flex; flex-direction: column; gap: 2.5rem;
+}
+
+/* ══════════════════════════════════════════
+   SECTION BLOCKS
+══════════════════════════════════════════ */
+.section {
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.section-header {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1.4rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  font-size: 2.2rem; flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: var(--fs-big);
+  letter-spacing: .04em;
+  line-height: 1;
+}
+.section-badge {
+  margin-left: auto; flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .25rem .7rem;
+  border-radius: 4px;
+  font-weight: 700;
+  border: 1.5px solid;
+}
+.section-body {
+  padding: 1.8rem 2rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+/* ══════════════════════════════════════════
+   FORMULA CARDS
+══════════════════════════════════════════ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.fcard {
+  background: var(--card);
+  border-radius: 12px;
+  border-left: 4px solid;
+  padding: 1.2rem 1.4rem;
+}
+.fcard-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+  opacity: .75;
+}
+.fcard-content {
+  font-size: var(--fs-math);
+  line-height: 2.1;
+  color: var(--white);
+}
+.fcard-content .MathJax { font-size: inherit !important; }
+
+/* Wide card (full width) */
+.fcard-wide {
+  grid-column: 1 / -1;
+}
+
+/* ══════════════════════════════════════════
+   FORMULA ROW (horizontal list of formulas)
+══════════════════════════════════════════ */
+.formula-row {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: stretch;
+}
+.formula-pill {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  font-size: var(--fs-math);
+  border: 1px solid var(--border);
+  flex: 1; min-width: 200px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  line-height: 2;
+}
+
+/* ══════════════════════════════════════════
+   BIG FORMULA (hero formula)
+══════════════════════════════════════════ */
+.big-formula {
+  background: linear-gradient(135deg, var(--card), #0d0f14);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  line-height: 2.4;
+}
+
+/* ══════════════════════════════════════════
+   STEP BOXES
+══════════════════════════════════════════ */
+.steps {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+}
+.step {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  flex: 1; min-width: 200px;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: .35;
+}
+.step-text {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+.step-text strong { display: block; font-size: var(--fs-math); margin-bottom: .3rem; }
+
+/* ══════════════════════════════════════════
+   ALERT BOX
+══════════════════════════════════════════ */
+.alert {
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  font-size: var(--fs-body);
+  border-left: 4px solid;
+  background: rgba(255,255,255,.04);
+  line-height: 1.8;
+}
+.alert strong { font-size: var(--fs-math); }
+
+/* ══════════════════════════════════════════
+   TABLE
+══════════════════════════════════════════ */
+.ftable-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: var(--fs-body);
+}
+thead th {
+  background: var(--card);
+  padding: .9rem 1.2rem;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--border);
+}
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody td {
+  padding: .85rem 1.2rem;
+  line-height: 2;
+  vertical-align: middle;
+}
+tbody tr:nth-child(even) { background: rgba(255,255,255,.025); }
+
+/* ══════════════════════════════════════════
+   COLOR HELPERS
+══════════════════════════════════════════ */
+.c-log   { color: var(--c-log);   }
+.c-prim  { color: var(--c-prim);  }
+.c-ed    { color: var(--c-ed);    }
+.c-deriv { color: var(--c-deriv); }
+.c-lim   { color: var(--c-lim);   }
+.c-ipp   { color: var(--c-ipp);   }
+.c-suite { color: var(--c-suite); }
+.c-proba { color: var(--c-proba); }
+
+/* border-left colors for fcards */
+.bc-log   { border-color: var(--c-log);   }
+.bc-prim  { border-color: var(--c-prim);  }
+.bc-ed    { border-color: var(--c-ed);    }
+.bc-deriv { border-color: var(--c-deriv); }
+.bc-lim   { border-color: var(--c-lim);   }
+.bc-ipp   { border-color: var(--c-ipp);   }
+.bc-suite { border-color: var(--c-suite); }
+.bc-proba { border-color: var(--c-proba); }
+
+/* section header bg accents */
+.sh-log   { background: linear-gradient(135deg,rgba(245,158,11,.12),transparent); border-bottom-color:rgba(245,158,11,.3); }
+.sh-prim  { background: linear-gradient(135deg,rgba(34,211,238,.12),transparent); border-bottom-color:rgba(34,211,238,.3); }
+.sh-ed    { background: linear-gradient(135deg,rgba(167,139,250,.12),transparent); border-bottom-color:rgba(167,139,250,.3); }
+.sh-deriv { background: linear-gradient(135deg,rgba(74,222,128,.12),transparent); border-bottom-color:rgba(74,222,128,.3); }
+.sh-lim   { background: linear-gradient(135deg,rgba(251,113,133,.12),transparent); border-bottom-color:rgba(251,113,133,.3); }
+.sh-ipp   { background: linear-gradient(135deg,rgba(56,189,248,.12),transparent); border-bottom-color:rgba(56,189,248,.3); }
+.sh-suite { background: linear-gradient(135deg,rgba(251,191,36,.12),transparent); border-bottom-color:rgba(251,191,36,.3); }
+.sh-proba { background: linear-gradient(135deg,rgba(244,114,182,.12),transparent); border-bottom-color:rgba(244,114,182,.3); }
+
+/* section border accent */
+.s-log   { border-top: 3px solid var(--c-log);   }
+.s-prim  { border-top: 3px solid var(--c-prim);  }
+.s-ed    { border-top: 3px solid var(--c-ed);    }
+.s-deriv { border-top: 3px solid var(--c-deriv); }
+.s-lim   { border-top: 3px solid var(--c-lim);   }
+.s-ipp   { border-top: 3px solid var(--c-ipp);   }
+.s-suite { border-top: 3px solid var(--c-suite); }
+.s-proba { border-top: 3px solid var(--c-proba); }
+
+/* FOOTER */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1.8rem 1rem;
+  margin-top: 1rem;
+}
+.footer-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: .1em;
+  background: linear-gradient(135deg, var(--c-log), var(--c-prim));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: .3rem;
+}
+.footer-mail { color: var(--c-prim); font-size: .9rem; text-decoration: none; }
+.footer-school { color: var(--muted); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; margin-top: .35rem; }
+
+@media(max-width:600px) {
+  .section-body { padding: 1.2rem 1rem; }
+  .section-header { padding: 1rem; }
+  .fcard { padding: 1rem; }
+}
+
+/* Print */
+@media print {
+  body { background: white; color: #111; }
+  .sticky-nav, .hero-tags { display: none; }
+  .section { border: 1px solid #ccc; break-inside: avoid; }
+  .fcard { background: #f9f9f9; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero">
+  <div class="hero-eyebrow">Baccalauréat Général · Spécialité Mathématiques · 2020 – 2025</div>
+  <h1>FICHE DE<br>RÉVISION</h1>
+  <p class="hero-sub">Toutes les formules essentielles pour réussir l'épreuve</p>
+  <div class="hero-tags">
+    <span class="tag" style="color:var(--c-log);border-color:var(--c-log)">📈 Logarithme</span>
+    <span class="tag" style="color:var(--c-prim);border-color:var(--c-prim)">∫ Primitives</span>
+    <span class="tag" style="color:var(--c-ed);border-color:var(--c-ed)">🔄 Éq. Diff.</span>
+    <span class="tag" style="color:var(--c-deriv);border-color:var(--c-deriv)">f' Dérivées</span>
+    <span class="tag" style="color:var(--c-lim);border-color:var(--c-lim)">→ Limites</span>
+    <span class="tag" style="color:var(--c-ipp);border-color:var(--c-ipp)">⊕ IPP</span>
+    <span class="tag" style="color:var(--c-suite);border-color:var(--c-suite)">∑ Suites</span>
+    <span class="tag" style="color:var(--c-proba);border-color:var(--c-proba)">🎲 Probabilités</span>
+  </div>
+</div>
+
+<!-- ════════════ STICKY NAV ════════════ -->
+<nav class="sticky-nav">
+  <a class="nav-btn c-log"   href="#log"   style="background:rgba(245,158,11,.15);border-color:var(--c-log)">Logarithme</a>
+  <a class="nav-btn c-prim"  href="#prim"  style="background:rgba(34,211,238,.15);border-color:var(--c-prim)">Primitives</a>
+  <a class="nav-btn c-ed"    href="#ed"    style="background:rgba(167,139,250,.15);border-color:var(--c-ed)">Éq. Diff.</a>
+  <a class="nav-btn c-deriv" href="#deriv" style="background:rgba(74,222,128,.15);border-color:var(--c-deriv)">Dérivées</a>
+  <a class="nav-btn c-lim"   href="#lim"   style="background:rgba(251,113,133,.15);border-color:var(--c-lim)">Limites</a>
+  <a class="nav-btn c-ipp"   href="#ipp"   style="background:rgba(56,189,248,.15);border-color:var(--c-ipp)">IPP</a>
+  <a class="nav-btn c-suite" href="#suite" style="background:rgba(251,191,36,.15);border-color:var(--c-suite)">Suites</a>
+  <a class="nav-btn c-proba" href="#proba" style="background:rgba(244,114,182,.15);border-color:var(--c-proba)">Probabilités</a>
+</nav>
+
+<div class="wrapper">
+
+<!-- ══════════════════════════════════════
+     1. LOGARITHME NÉPÉRIEN
+══════════════════════════════════════════ -->
+<section class="section s-log" id="log">
+  <div class="section-header sh-log">
+    <span class="section-icon">📈</span>
+    <div>
+      <div class="section-title c-log">Logarithme Népérien</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem">Définition, propriétés, dérivées, limites</div>
+    </div>
+    <span class="section-badge c-log" style="border-color:var(--c-log)">ln</span>
+  </div>
+  <div class="section-body">
+
+    <div class="cards-grid">
+      <div class="fcard bc-log">
+        <div class="fcard-label c-log">Valeurs remarquables</div>
+        <div class="fcard-content">
+          $\ln 1 = 0$<br>
+          $\ln e = 1$<br>
+          $\ln(e^n) = n$<br>
+          $\ln(e^{-1}) = -1$
+        </div>
+      </div>
+      <div class="fcard bc-log">
+        <div class="fcard-label c-log">Propriétés algébriques</div>
+        <div class="fcard-content">
+          $\ln(ab) = \ln a + \ln b$<br>
+          $\ln\!\left(\dfrac{a}{b}\right) = \ln a - \ln b$<br>
+          $\ln(a^n) = n\ln a$<br>
+          $\ln\!\left(\dfrac{1}{a}\right) = -\ln a$
+        </div>
+      </div>
+      <div class="fcard bc-log">
+        <div class="fcard-label c-log">Dérivées</div>
+        <div class="fcard-content">
+          $(\ln x)' = \dfrac{1}{x}$<br><br>
+          $(\ln u)' = \dfrac{u'}{u}$<br><br>
+          $(\ln|u|)' = \dfrac{u'}{u}$
+        </div>
+      </div>
+      <div class="fcard bc-log">
+        <div class="fcard-label c-log">Limites fondamentales</div>
+        <div class="fcard-content">
+          $\displaystyle\lim_{x\to 0^+} \ln x = -\infty$<br><br>
+          $\displaystyle\lim_{x\to +\infty} \ln x = +\infty$<br><br>
+          $\displaystyle\lim_{x\to 0^+} x\ln x = 0$<br><br>
+          $\displaystyle\lim_{x\to +\infty} \dfrac{\ln x}{x} = 0$
+        </div>
+      </div>
+      <div class="fcard bc-log fcard-wide">
+        <div class="fcard-label c-log">Équations et inéquations (ln est croissante)</div>
+        <div class="fcard-content" style="display:flex;flex-wrap:wrap;gap:2rem">
+          <span>$\ln x = k \;\Leftrightarrow\; x = e^k$</span>
+          <span>$e^x = k \;\Leftrightarrow\; x = \ln k \;\;(k>0)$</span>
+          <span>$\ln a > \ln b \;\Leftrightarrow\; a > b \;\;(a,b>0)$</span>
+          <span>$\ln x > k \;\Leftrightarrow\; x > e^k$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert" style="border-color:var(--c-log)">
+      <strong class="c-log">⚠️ Pièges :</strong>
+      $\ln(a+b) \neq \ln a + \ln b$ — Le logarithme d'une somme ne se simplifie pas !
+      Toujours vérifier que l'argument est <strong>strictement positif</strong> avant de l'écrire.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     2. PRIMITIVES
+══════════════════════════════════════════ -->
+<section class="section s-prim" id="prim">
+  <div class="section-header sh-prim">
+    <span class="section-icon">∫</span>
+    <div>
+      <div class="section-title c-prim">Primitives &amp; Intégrales</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem">Tableau de primitives + calcul d'aires</div>
+    </div>
+    <span class="section-badge c-prim" style="border-color:var(--c-prim)">∫ dx</span>
+  </div>
+  <div class="section-body">
+
+    <div class="ftable-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-prim">Fonction $f(x)$</th>
+            <th class="c-prim">Primitive $F(x)$ (+ constante $C$)</th>
+            <th class="c-prim">Condition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>$x^n$</td><td>$\dfrac{x^{n+1}}{n+1}$</td><td>$n \neq -1$</td></tr>
+          <tr><td>$\dfrac{1}{x}$</td><td>$\ln|x|$</td><td>$x \neq 0$</td></tr>
+          <tr><td>$\dfrac{u'}{u}$</td><td>$\ln|u|$</td><td>$u \neq 0$</td></tr>
+          <tr><td>$e^x$</td><td>$e^x$</td><td>—</td></tr>
+          <tr><td>$e^{ax+b}$</td><td>$\dfrac{1}{a}\,e^{ax+b}$</td><td>$a \neq 0$</td></tr>
+          <tr><td>$u'\,e^u$</td><td>$e^u$</td><td>—</td></tr>
+          <tr><td>$\ln x$</td><td>$x\ln x - x$</td><td>$x > 0$</td></tr>
+          <tr><td>$x\ln x$</td><td>$\dfrac{x^2}{2}\ln x - \dfrac{x^2}{4}$</td><td>$x > 0$</td></tr>
+          <tr><td>$u'u^n$</td><td>$\dfrac{u^{n+1}}{n+1}$</td><td>$n \neq -1$</td></tr>
+          <tr><td>$\cos x$</td><td>$\sin x$</td><td>—</td></tr>
+          <tr><td>$\sin x$</td><td>$-\cos x$</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards-grid">
+      <div class="fcard bc-prim">
+        <div class="fcard-label c-prim">Linéarité de l'intégrale</div>
+        <div class="fcard-content">
+          $\displaystyle\int_a^b [\alpha f + \beta g] = \alpha\int_a^b f + \beta\int_a^b g$
+        </div>
+      </div>
+      <div class="fcard bc-prim">
+        <div class="fcard-label c-prim">Calcul d'aire (courbe au-dessus)</div>
+        <div class="fcard-content">
+          $\mathcal{A} = \displaystyle\int_a^b f(x)\,\mathrm{d}x$ (si $f \geq 0$)<br><br>
+          Entre 2 courbes : $\displaystyle\int_a^b |f-g|\,\mathrm{d}x$
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     3. INTÉGRATION PAR PARTIES
+══════════════════════════════════════════ -->
+<section class="section s-ipp" id="ipp">
+  <div class="section-header sh-ipp">
+    <span class="section-icon">⊕</span>
+    <div>
+      <div class="section-title c-ipp">Intégration Par Parties (IPP)</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem">Formule, méthode, exemples types</div>
+    </div>
+    <span class="section-badge c-ipp" style="border-color:var(--c-ipp)">IPP</span>
+  </div>
+  <div class="section-body">
+
+    <div class="big-formula" style="border-color:rgba(56,189,248,.3)">
+      <div style="font-size:.8rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.8rem">Formule fondamentale</div>
+      $$\int_a^b u(x)\,v'(x)\,\mathrm{d}x = \Big[u(x)\,v(x)\Big]_a^b - \int_a^b u'(x)\,v(x)\,\mathrm{d}x$$
+    </div>
+
+    <div class="cards-grid">
+      <div class="fcard bc-ipp">
+        <div class="fcard-label c-ipp">Règle de choix</div>
+        <div class="fcard-content">
+          Choisir $u$ dont la <strong>dérivée simplifie</strong><br>
+          Choisir $v'$ <strong>facilement intégrable</strong><br><br>
+          Exemples :<br>
+          $u = \ln x$, $v' = x^n$<br>
+          $u = x^n$, $v' = e^{ax}$
+        </div>
+      </div>
+      <div class="fcard bc-ipp">
+        <div class="fcard-label c-ipp">Résultats classiques du Bac</div>
+        <div class="fcard-content">
+          $\displaystyle\int_1^e \ln x\,\mathrm{d}x = 1$<br><br>
+          $\displaystyle\int_1^e x\ln x\,\mathrm{d}x = \dfrac{e^2+1}{4}$<br><br>
+          $\displaystyle\int_0^1 \ln(x+1)\,\mathrm{d}x = 2\ln 2 - 1$
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     4. ÉQUATIONS DIFFÉRENTIELLES
+══════════════════════════════════════════ -->
+<section class="section s-ed" id="ed">
+  <div class="section-header sh-ed">
+    <span class="section-icon">🔄</span>
+    <div>
+      <div class="section-title c-ed">Équations Différentielles</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem">Types, solutions, méthode en 3 étapes</div>
+    </div>
+    <span class="section-badge c-ed" style="border-color:var(--c-ed)">y' = …</span>
+  </div>
+  <div class="section-body">
+
+    <div class="cards-grid">
+      <div class="fcard bc-ed">
+        <div class="fcard-label c-ed">Type 1 — Homogène : $y' = ay$</div>
+        <div class="fcard-content">
+          <strong class="c-ed">Solution générale :</strong><br>
+          $$y(t) = C\,e^{at}, \quad C \in \mathbb{R}$$
+          Condition initiale $y(0) = y_0$ :<br>
+          $C = y_0$
+        </div>
+      </div>
+      <div class="fcard bc-ed">
+        <div class="fcard-label c-ed">Type 2 — Avec second membre : $y' = ay + b$</div>
+        <div class="fcard-content">
+          <strong class="c-ed">Solution particulière :</strong> $y_p = -\dfrac{b}{a}$<br><br>
+          <strong class="c-ed">Solution générale :</strong><br>
+          $$y(t) = Ce^{at} - \frac{b}{a}, \quad C \in \mathbb{R}$$
+          <strong class="c-ed">État d'équilibre :</strong> $\displaystyle\lim_{t\to+\infty} y = -\dfrac{b}{a}$
+        </div>
+      </div>
+      <div class="fcard bc-ed fcard-wide">
+        <div class="fcard-label c-ed">Modèle logistique : $y' = ay(L-y)$</div>
+        <div class="fcard-content" style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center">
+          <span>Poser $g = \dfrac{1}{y}$</span>
+          <span style="font-size:1.5rem;opacity:.5">→</span>
+          <span>$g' = -aLg + a$ (ED linéaire en $g$)</span>
+          <span style="font-size:1.5rem;opacity:.5">→</span>
+          <span>$y(t) = \dfrac{L}{1 + (L/y_0 - 1)\,e^{-aLt}}$</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--c-ed);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem">
+      Méthode universelle en 3 étapes
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num c-ed">01</span>
+        <div class="step-text">
+          <strong>Solution particulière $y_p$</strong>
+          Chercher une constante $k$ telle que $ak + b = 0$, soit $y_p = -b/a$
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num c-ed">02</span>
+        <div class="step-text">
+          <strong>Solution homogène $y_h$</strong>
+          Résoudre $y' = ay$ → $y_h = Ce^{at}$
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num c-ed">03</span>
+        <div class="step-text">
+          <strong>Condition initiale</strong>
+          Utiliser $y(0) = y_0$ pour calculer $C = y_0 - y_p$
+        </div>
+      </div>
+    </div>
+
+    <div class="ftable-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-ed">Contexte</th>
+            <th class="c-ed">Équation</th>
+            <th class="c-ed">Solution avec $y(0)=y_0$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Croissance exponentielle</td><td>$y'=ky$</td><td>$y=y_0 e^{kt}$</td></tr>
+          <tr><td>Refroidissement (Newton)</td><td>$y'=-k(y-T_{amb})$</td><td>$y=(y_0-T_{amb})e^{-kt}+T_{amb}$</td></tr>
+          <tr><td>Pharmacologie (chlore…)</td><td>$y'=-ay+b$</td><td>$y=Ce^{-at}+\dfrac{b}{a}$</td></tr>
+          <tr><td>Posidonie (Bac 2025)</td><td>$y'=0{,}02y(15-y)$</td><td>$y=\dfrac{15}{14e^{-0{,}3t}+1}$</td></tr>
+          <tr><td>Baguette (Sujet 0 2021)</td><td>$y'+6y=150$</td><td>$y=200e^{-6t}+25$</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     5. DÉRIVÉES
+══════════════════════════════════════════ -->
+<section class="section s-deriv" id="deriv">
+  <div class="section-header sh-deriv">
+    <span class="section-icon">f'</span>
+    <div>
+      <div class="section-title c-deriv">Formules de Dérivation</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem">Dérivées usuelles, opérations, convexité</div>
+    </div>
+    <span class="section-badge c-deriv" style="border-color:var(--c-deriv)">f'</span>
+  </div>
+  <div class="section-body">
+
+    <div class="ftable-wrap">
+      <table>
+        <thead>
+          <tr><th class="c-deriv">$f(x)$</th><th class="c-deriv">$f'(x)$</th><th class="c-deriv">$f(x)$</th><th class="c-deriv">$f'(x)$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$k$ (constante)</td><td>$0$</td><td>$e^x$</td><td>$e^x$</td></tr>
+          <tr><td>$x^n$</td><td>$nx^{n-1}$</td><td>$e^{u}$</td><td>$u'\,e^u$</td></tr>
+          <tr><td>$\sqrt{x}$</td><td>$\dfrac{1}{2\sqrt{x}}$</td><td>$\ln x$</td><td>$\dfrac{1}{x}$</td></tr>
+          <tr><td>$\dfrac{1}{x}$</td><td>$-\dfrac{1}{x^2}$</td><td>$\ln u$</td><td>$\dfrac{u'}{u}$</td></tr>
+          <tr><td>$\sin x$</td><td>$\cos x$</td><td>$\cos x$</td><td>$-\sin x$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards-grid">
+      <div class="fcard bc-deriv">
+        <div class="fcard-label c-deriv">Opérations</div>
+        <div class="fcard-content">
+          $(u+v)' = u'+v'$<br>
+          $(\lambda u)' = \lambda u'$<br>
+          $(uv)' = u'v + uv'$<br>
+          $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$<br>
+          $(f \circ g)' = g' \cdot (f'\circ g)$
+        </div>
+      </div>
+      <div class="fcard bc-deriv">
+        <div class="fcard-label c-deriv">Convexité — Point d'inflexion</div>
+        <div class="fcard-content">
+          $f'' > 0$ → $f$ <strong>convexe</strong> (courbe au-dessus des tangentes)<br>
+          $f'' < 0$ → $f$ <strong>concave</strong> (courbe en dessous)<br>
+          $f''(a) = 0$ + changement de signe → <strong>point d'inflexion</strong> en $a$
+        </div>
+      </div>
+      <div class="fcard bc-deriv">
+        <div class="fcard-label c-deriv">Tangente en $x_0$</div>
+        <div class="fcard-content">
+          $$y = f'(x_0)(x - x_0) + f(x_0)$$
+          Pente : $f'(x_0)$ — Ordonnée à l'origine : $f(x_0) - x_0 f'(x_0)$
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     6. LIMITES
+══════════════════════════════════════════ -->
+<section class="section s-lim" id="lim">
+  <div class="section-header sh-lim">
+    <span class="section-icon">→</span>
+    <div>
+      <div class="section-title c-lim">Limites &amp; Croissances Comparées</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem">Les limites indispensables au Bac</div>
+    </div>
+    <span class="section-badge c-lim" style="border-color:var(--c-lim)">lim</span>
+  </div>
+  <div class="section-body">
+
+    <div class="cards-grid">
+      <div class="fcard bc-lim">
+        <div class="fcard-label c-lim">Croissances comparées — en $+\infty$</div>
+        <div class="fcard-content">
+          $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x^n} = 0 \quad (n>0)$<br><br>
+          $\displaystyle\lim_{x\to+\infty}\frac{x^n}{e^x} = 0 \quad (n>0)$<br><br>
+          L'exponentielle <strong>l'emporte</strong> sur tout polynôme
+        </div>
+      </div>
+      <div class="fcard bc-lim">
+        <div class="fcard-label c-lim">Limites en $0$</div>
+        <div class="fcard-content">
+          $\displaystyle\lim_{x\to 0^+} x\ln x = 0$<br><br>
+          $\displaystyle\lim_{x\to 0^+} x^n\ln x = 0 \quad (n>0)$<br><br>
+          $\displaystyle\lim_{x\to 0} \frac{e^x - 1}{x} = 1$<br><br>
+          $\displaystyle\lim_{x\to 0} \frac{\ln(1+x)}{x} = 1$
+        </div>
+      </div>
+      <div class="fcard bc-lim">
+        <div class="fcard-label c-lim">Formes indéterminées à lever</div>
+        <div class="fcard-content">
+          $\dfrac{\infty}{\infty}$ — factoriser par le terme dominant<br><br>
+          $0 \times \infty$ — écrire $\dfrac{f}{1/g}$ ou $\dfrac{g}{1/f}$<br><br>
+          $\infty - \infty$ — factoriser ou conjuguer
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     7. SUITES
+══════════════════════════════════════════ -->
+<section class="section s-suite" id="suite">
+  <div class="section-header sh-suite">
+    <span class="section-icon">∑</span>
+    <div>
+      <div class="section-title c-suite">Suites Numériques</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem">Arithmétiques, géométriques, récurrentes</div>
+    </div>
+    <span class="section-badge c-suite" style="border-color:var(--c-suite)">$(u_n)$</span>
+  </div>
+  <div class="section-body">
+
+    <div class="cards-grid">
+      <div class="fcard bc-suite">
+        <div class="fcard-label c-suite">Suite arithmétique (raison $r$)</div>
+        <div class="fcard-content">
+          $u_n = u_0 + nr$<br><br>
+          $S_n = \dfrac{(n+1)(u_0+u_n)}{2}$<br><br>
+          $\sum_{k=0}^{n} k = \dfrac{n(n+1)}{2}$
+        </div>
+      </div>
+      <div class="fcard bc-suite">
+        <div class="fcard-label c-suite">Suite géométrique (raison $q$)</div>
+        <div class="fcard-content">
+          $u_n = u_0 \cdot q^n$<br><br>
+          $S_n = u_0\,\dfrac{1-q^{n+1}}{1-q} \quad (q \neq 1)$<br><br>
+          Si $|q|<1$ : $\displaystyle\lim_{n\to+\infty} u_n = 0$
+        </div>
+      </div>
+      <div class="fcard bc-suite">
+        <div class="fcard-label c-suite">Convergence — Théorèmes clés</div>
+        <div class="fcard-content">
+          <strong>Gendarmes :</strong> $u_n \leq v_n \leq w_n$ et $u_n, w_n \to \ell$ $\Rightarrow$ $v_n \to \ell$<br><br>
+          <strong>Monotone bornée :</strong> croissante + majorée → converge<br><br>
+          <strong>Suite récurrente</strong> $u_{n+1}=f(u_n)$ : limite $\ell$ vérifie $\ell = f(\ell)$
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     8. PROBABILITÉS
+══════════════════════════════════════════ -->
+<section class="section s-proba" id="proba">
+  <div class="section-header sh-proba">
+    <span class="section-icon">🎲</span>
+    <div>
+      <div class="section-title c-proba">Probabilités &amp; Variables Aléatoires</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem">Formules clés, loi binomiale, Bienaymé-Tchebychev</div>
+    </div>
+    <span class="section-badge c-proba" style="border-color:var(--c-proba)">P(A)</span>
+  </div>
+  <div class="section-body">
+
+    <div class="cards-grid">
+      <div class="fcard bc-proba">
+        <div class="fcard-label c-proba">Probabilités conditionnelles</div>
+        <div class="fcard-content">
+          $P(A\cap B) = P(A)\cdot P_A(B)$<br><br>
+          <strong>Formule des probabilités totales</strong><br>
+          $P(B) = P(A_1)P_{A_1}(B) + \cdots + P(A_n)P_{A_n}(B)$<br><br>
+          <strong>Bayes :</strong> $P_B(A_i) = \dfrac{P(A_i)P_{A_i}(B)}{P(B)}$
+        </div>
+      </div>
+      <div class="fcard bc-proba">
+        <div class="fcard-label c-proba">Loi binomiale $\mathcal{B}(n,p)$</div>
+        <div class="fcard-content">
+          $P(X=k) = \dbinom{n}{k} p^k (1-p)^{n-k}$<br><br>
+          $E(X) = np$<br>
+          $V(X) = np(1-p)$<br>
+          $\sigma(X) = \sqrt{np(1-p)}$
+        </div>
+      </div>
+      <div class="fcard bc-proba">
+        <div class="fcard-label c-proba">Bienaymé–Tchebychev</div>
+        <div class="fcard-content">
+          $$P\!\left(|X-E(X)| \geq \varepsilon\right) \leq \frac{V(X)}{\varepsilon^2}$$
+          Équivalent : $P(|X-\mu|<\varepsilon) \geq 1 - \dfrac{\sigma^2}{\varepsilon^2}$
+        </div>
+      </div>
+      <div class="fcard bc-proba">
+        <div class="fcard-label c-proba">Combinaisons</div>
+        <div class="fcard-content">
+          $\dbinom{n}{k} = \dfrac{n!}{k!(n-k)!}$<br><br>
+          $\dbinom{n}{0}=\dbinom{n}{n}=1$<br>
+          $\dbinom{n}{1}=n$<br>
+          $\dbinom{n}{k}=\dbinom{n}{n-k}$
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MÉMO PIÉGES
+══════════════════════════════════════════ -->
+<section class="section" style="border-top:3px solid #f59e0b">
+  <div class="section-header" style="background:linear-gradient(135deg,rgba(245,158,11,.1),transparent)">
+    <span class="section-icon">⚠️</span>
+    <div>
+      <div class="section-title" style="color:#f59e0b">Les 10 Pièges à Éviter au Bac</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">① Logarithme</div>
+        <div class="fcard-content">$\ln(a+b) \neq \ln a + \ln b$<br>Vérifier $u > 0$ avant tout !</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">② Condition initiale</div>
+        <div class="fcard-content">Toujours utiliser $y(0)=y_0$ pour trouver la constante $C$</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">③ Signe du dénominateur</div>
+        <div class="fcard-content">Dans $\dfrac{A}{B}>0$, étudier le signe de $B$ avant de multiplier</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">④ IPP — choix de $u$</div>
+        <div class="fcard-content">$u = \ln x$ (car sa dérivée $\frac{1}{x}$ simplifie), $v' = x^n$ (facile à intégrer)</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">⑤ Vérifier une solution</div>
+        <div class="fcard-content">Toujours substituer dans l'ED pour vérifier : calculer $f'$ puis $f'+af$</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">⑥ Convexité ≠ croissante</div>
+        <div class="fcard-content">$f''>0$ ne signifie pas $f'>0$. Ce sont deux propriétés distinctes</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">⑦ TVI — 3 conditions</div>
+        <div class="fcard-content">$f$ continue sur $[a,b]$, $f(a)$ et $f(b)$ de signes opposés, strictement monotone</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">⑧ Limite logistique</div>
+        <div class="fcard-content">$e^{-kt} \to 0$ quand $t \to +\infty$ (si $k>0$) → la limite est $L$ (capacité)</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">⑨ $e^{a+b} \neq e^a + e^b$</div>
+        <div class="fcard-content">$e^{a+b} = e^a \cdot e^b$ et $e^{a-b} = \dfrac{e^a}{e^b}$</div>
+      </div>
+      <div class="fcard" style="border-color:#f59e0b">
+        <div class="fcard-label" style="color:#f59e0b">⑩ Unités d'aire</div>
+        <div class="fcard-content">Préciser « u.a. » (unités d'aire) dans le résultat d'une intégrale liée à une aire</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /wrapper -->
+
+<footer>
+  <div class="footer-name">Dr. Ayman BLORFAN</div>
+  <a class="footer-mail" href="mailto:ayman.blorfan@ac-strasbourg.fr">ayman.blorfan@ac-strasbourg.fr</a>
+  <div class="footer-school">Académie de Strasbourg — Baccalauréat Général Mathématiques</div>
+</footer>
+
+</body>
+</html>
